@@ -1,0 +1,12 @@
+rdflib==6.3.2
+owlready2==0.42
+pyshacl==0.25.0
+SPARQLWrapper==2.0.0
+flask==2.3.3
+pandas==2.0.3
+numpy==1.24.3
+plotly==5.15.0
+click==8.1.6
+pyyaml==6.0.1
+pytest==7.4.0
+jupyter==1.0.0

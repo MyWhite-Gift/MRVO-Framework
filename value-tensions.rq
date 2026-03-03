@@ -1,0 +1,26 @@
+# Find all value tensions in Artillery Systems
+PREFIX : <http://example.org/mrvo#>
+
+SELECT ?project ?description ?nationalFirstScore ?innovationScore ?agilityScore
+WHERE {
+  ?project :hasDomain :ArtillerySystems .
+  ?project :hasNationalFirstRisk true .
+  ?project :exhibitsValue :Innovation .
+  ?project :exhibitsValue :Agility .
+  OPTIONAL { ?project :riskDescription ?description }
+  OPTIONAL { 
+    ?project :hasMetricValue ?m1 .
+    ?m1 :metricType "NationalFirstContent" ;
+        :metricValue ?nationalFirstScore 
+  }
+  OPTIONAL { 
+    ?project :hasMetricValue ?m2 .
+    ?m2 :metricType "InnovationIndex" ;
+        :metricValue ?innovationScore 
+  }
+  OPTIONAL { 
+    ?project :hasMetricValue ?m3 .
+    ?m3 :metricType "AgilityMetric" ;
+        :metricValue ?agilityScore 
+  }
+}

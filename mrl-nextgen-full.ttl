@@ -1,0 +1,110 @@
+@prefix : <http://example.org/mrvo#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ============================================================
+# MRL NextGen Project - Complete Case Study Data
+# ============================================================
+
+# Domains
+:ArtillerySystems a :ResearchDomain ;
+    rdfs:label "Artillery Systems" .
+
+# Values
+:NationalFirst a :OrganizationalValue .
+:Innovation a :OrganizationalValue .
+:Agility a :OrganizationalValue .
+:Integrity a :OrganizationalValue .
+:OperationalExcellence a :OrganizationalValue .
+:Teamwork a :OrganizationalValue .
+:Empowerment a :OrganizationalValue .
+:Visionary a :OrganizationalValue .
+
+# Domain Profile
+:MRL_HRProfile a :DomainValueProfile ;
+    :belongsToDomain :ArtillerySystems ;
+    :hasDomainWeighting [
+        :appliesToValue :NationalFirst ;
+        :weightValue 0.49
+    ] ;
+    :hasDomainWeighting [
+        :appliesToValue :Innovation ;
+        :weightValue 0.30
+    ] ;
+    :hasDomainWeighting [
+        :appliesToValue :Agility ;
+        :weightValue 0.21
+    ] .
+
+# MRL NextGen Project
+:MRL_NextGenProject a :Project ;
+    :projectID "MRL-2024-001" ;
+    :startDate "2024-03-01"^^xsd:date ;
+    :budget 47500000 ;
+    :hasDomain :ArtillerySystems ;
+    :exhibitsValue :Agility ;
+    :exhibitsValue :Innovation ;
+    :usesComponent :ImportedGuidanceModule ;
+    :usesComponent :DomesticPropulsionSystem .
+
+# Components
+:ImportedGuidanceModule a :Component ;
+    :componentName "GSN-3000" ;
+    :hasOrigin "Non-Allied" ;
+    :criticality "High" .
+
+:DomesticPropulsionSystem a :Component ;
+    :componentName "ThrustMax-XL" ;
+    :hasOrigin "Domestic" ;
+    :criticality "Critical" .
+
+# Employees
+:Employee_Somchai a :Employee ;
+    :employeeID "E-7892" ;
+    :firstName "Somchai" ;
+    :lastName "Wongsawat" ;
+    :role "Project Lead" ;
+    :worksInDomain :ArtillerySystems .
+
+:Employee_Anong a :Employee ;
+    :employeeID "E-8234" ;
+    :firstName "Anong" ;
+    :lastName "Sukosol" ;
+    :role "Systems Engineer" ;
+    :worksInDomain :ArtillerySystems .
+
+:Employee_Prasert a :Employee ;
+    :employeeID "E-7561" ;
+    :firstName "Prasert" ;
+    :lastName "Ratanakorn" ;
+    :role "Propulsion Specialist" ;
+    :worksInDomain :ArtillerySystems .
+
+:Employee_Kanya a :Employee ;
+    :employeeID "E-8901" ;
+    :firstName "Kanya" ;
+    :lastName "Panyarachun" ;
+    :role "Guidance Engineer" ;
+    :worksInDomain :ArtillerySystems .
+
+# Performance Reviews
+:PR_Somchai_Q22024 a :PerformanceReview ;
+    :reviewID "PR-2024-078" ;
+    :reviewPeriodStart "2024-04-01"^^xsd:date ;
+    :reviewPeriodEnd "2024-06-30"^^xsd:date ;
+    :evaluatesEmployee :Employee_Somchai ;
+    :assessesValue :Integrity, 0.92 ;
+    :assessesValue :NationalFirst, 0.68 ;
+    :assessesValue :Innovation, 0.85 ;
+    :assessesValue :Agility, 0.79 .
+
+:PR_Kanya_Q22024 a :PerformanceReview ;
+    :reviewID "PR-2024-081" ;
+    :evaluatesEmployee :Employee_Kanya ;
+    :assessesValue :Integrity, 0.89 ;
+    :assessesValue :NationalFirst, 0.45 ;
+    :assessesValue :Innovation, 0.93 ;
+    :assessesValue :Agility, 0.88 .
+
+# Value Tension (Inferred)
+:MRL_NextGenProject :hasNationalFirstRisk true ;
+    :riskDescription "Project uses imported guidance module from non-allied nation" .

@@ -1,0 +1,26 @@
+@prefix : <http://example.org/mrvo#> .
+
+:ArtillerySystems a :ResearchDomain ;
+    rdfs:label "Artillery Systems" ;
+    :description "Research and development of multiple rocket launcher systems" .
+
+:MRL_HRProfile a :DomainValueProfile ;
+    :belongsToDomain :ArtillerySystems ;
+    :hasDomainWeighting :Weighting_NationalFirst_MRL ;
+    :hasDomainWeighting :Weighting_Innovation_MRL ;
+    :hasDomainWeighting :Weighting_Agility_MRL .
+
+:Weighting_NationalFirst_MRL a :DomainWeighting ;
+    :appliesToValue :NationalFirst ;
+    :weightValue 0.49 ;
+    :rationale "Artillery systems are critical national security assets" .
+
+:Weighting_Innovation_MRL a :DomainWeighting ;
+    :appliesToValue :Innovation ;
+    :weightValue 0.30 ;
+    :rationale "Next-gen MRL requires novel solutions" .
+
+:Weighting_Agility_MRL a :DomainWeighting ;
+    :appliesToValue :Agility ;
+    :weightValue 0.21 ;
+    :rationale "Rapid prototyping to battlefield requirements" .

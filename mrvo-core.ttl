@@ -1,0 +1,136 @@
+@prefix : <http://example.org/mrvo#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ============================================================
+# MRVO Core Ontology - Military Research Value Ontology
+# ============================================================
+
+:OrganizationalValue a owl:Class ;
+    rdfs:label "Organizational Value" ;
+    rdfs:comment "Abstract organizational values that guide behavior and decisions" .
+
+:ConstrainingValue a owl:Class ;
+    rdfs:subClassOf :OrganizationalValue ;
+    rdfs:label "Constraining Value" ;
+    rdfs:comment "Values that impose constraints (e.g., National First, Integrity)" .
+
+:EnablingValue a owl:Class ;
+    rdfs:subClassOf :OrganizationalValue ;
+    rdfs:label "Enabling Value" ;
+    rdfs:comment "Values that enable actions (e.g., Innovation, Agility)" .
+
+:ResearchDomain a owl:Class ;
+    rdfs:label "Research Domain" .
+
+:Employee a owl:Class ;
+    rdfs:label "Employee" .
+
+:Project a owl:Class ;
+    rdfs:label "Research Project" .
+
+:PerformanceReview a owl:Class ;
+    rdfs:label "Performance Review" .
+
+:DomainValueProfile a owl:Class ;
+    rdfs:label "Domain Value Profile" .
+
+:DomainWeighting a owl:Class ;
+    rdfs:label "Domain Weighting" .
+
+# Object Properties
+:exhibitsValue a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ; owl:unionOf (:Project :Employee) ] ;
+    rdfs:range :OrganizationalValue ;
+    rdfs:label "exhibits value" .
+
+:worksInDomain a owl:ObjectProperty ;
+    rdfs:domain :Employee ;
+    rdfs:range :ResearchDomain ;
+    rdfs:label "works in domain" .
+
+:belongsToDomain a owl:ObjectProperty ;
+    rdfs:domain :DomainValueProfile ;
+    rdfs:range :ResearchDomain ;
+    rdfs:label "belongs to domain" .
+
+:hasDomainWeighting a owl:ObjectProperty ;
+    rdfs:domain :DomainValueProfile ;
+    rdfs:range :DomainWeighting ;
+    rdfs:label "has domain weighting" .
+
+:appliesToValue a owl:ObjectProperty ;
+    rdfs:domain :DomainWeighting ;
+    rdfs:range :OrganizationalValue ;
+    rdfs:label "applies to value" .
+
+:evaluatesEmployee a owl:ObjectProperty ;
+    rdfs:domain :PerformanceReview ;
+    rdfs:range :Employee ;
+    rdfs:label "evaluates employee" .
+
+:usesComponent a owl:ObjectProperty ;
+    rdfs:domain :Project ;
+    rdfs:range :Component ;
+    rdfs:label "uses component" .
+
+# Datatype Properties
+:weightValue a owl:DatatypeProperty ;
+    rdfs:domain :DomainWeighting ;
+    rdfs:range xsd:float ;
+    rdfs:label "weight value" .
+
+:metricValue a owl:DatatypeProperty ;
+    rdfs:domain :OrganizationalValue ;
+    rdfs:range xsd:float ;
+    rdfs:label "metric value" .
+
+:employeeID a owl:DatatypeProperty ;
+    rdfs:domain :Employee ;
+    rdfs:range xsd:string ;
+    rdfs:label "employee ID" .
+
+:projectID a owl:DatatypeProperty ;
+    rdfs:domain :Project ;
+    rdfs:range xsd:string ;
+    rdfs:label "project ID" .
+
+:hasOrigin a owl:DatatypeProperty ;
+    rdfs:domain :Component ;
+    rdfs:range xsd:string ;
+    rdfs:label "has origin" .
+
+# Value Individuals
+:NationalFirst a :ConstrainingValue ;
+    rdfs:label "National First" ;
+    rdfs:comment "Priority on domestic technology and national security" .
+
+:Innovation a :EnablingValue ;
+    rdfs:label "Innovation" ;
+    rdfs:comment "Novel scientific and technological breakthroughs" .
+
+:Agility a :EnablingValue ;
+    rdfs:label "Agility" ;
+    rdfs:comment "Rapid adaptation and response to changes" .
+
+:Integrity a :ConstrainingValue ;
+    rdfs:label "Integrity" ;
+    rdfs:comment "Adherence to ethical and procedural standards" .
+
+:OperationalExcellence a :EnablingValue ;
+    rdfs:label "Operational Excellence" ;
+    rdfs:comment "Efficiency and effectiveness in operations" .
+
+:Teamwork a :EnablingValue ;
+    rdfs:label "Teamwork" ;
+    rdfs:comment "Cross-boundary collaboration" .
+
+:Empowerment a :EnablingValue ;
+    rdfs:label "Empowerment" ;
+    rdfs:comment "Delegation and autonomy" .
+
+:Visionary a :EnablingValue ;
+    rdfs:label "Visionary" ;
+    rdfs:comment "Long-term strategic thinking" .

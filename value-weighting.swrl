@@ -1,0 +1,36 @@
+# SWRL Rules for Domain-Weighted Value Scoring
+# Based on Axiom Set IV from the paper
+
+Prefix(:=<http://example.org/mrvo#>)
+
+# Rule 1: Calculate domain-weighted scores
+Employee(?e) ∧ 
+worksInDomain(?e, ?d) ∧
+DomainValueProfile(?p) ∧ 
+belongsToDomain(?p, ?d) ∧
+DomainWeighting(?w) ∧ 
+belongsToProfile(?w, ?p) ∧
+appliesToValue(?w, ?v) ∧ 
+weightValue(?w, ?weight) ∧
+PerformanceReview(?r) ∧ 
+evaluatesEmployee(?r, ?e) ∧
+assessesValue(?r, ?v, ?score) ∧
+swrlb:multiply(?weightedScore, ?score, ?weight)
+→ 
+hasDomainWeightedScore(?r, ?v, ?weightedScore)
+
+# Rule 2: Detect National First Risk
+Project(?p) ∧
+usesComponent(?p, ?c) ∧
+hasOrigin(?c, ?origin) ∧
+swrlb:equal(?origin, "Non-Allied")
+→
+hasNationalFirstRisk(?p, true)
+
+# Rule 3: Detect Value Tension (Agility ∩ Innovation ∩ NationalFirstRisk)
+Project(?p) ∧
+hasNationalFirstRisk(?p, true) ∧
+exhibitsValue(?p, :Agility) ∧
+exhibitsValue(?p, :Innovation)
+→
+hasValueTension(?p, true)

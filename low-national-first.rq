@@ -1,0 +1,20 @@
+# Find projects with low National First scores
+PREFIX : <http://example.org/mrvo#>
+
+SELECT ?project ?domesticContent ?projectLead
+WHERE {
+  ?project a :Project .
+  ?project :hasMetricValue ?m .
+  ?m :metricType "NationalFirstContent" ;
+     :metricValue ?domesticContent .
+  FILTER(?domesticContent < 0.60)
+  
+  OPTIONAL {
+    ?project :hasEmployee ?lead .
+    ?lead :role "Project Lead" .
+    ?lead :firstName ?leadFirst ;
+          :lastName ?leadLast .
+    BIND(CONCAT(?leadFirst, " ", ?leadLast) AS ?projectLead)
+  }
+}
+ORDER BY ?domesticContent

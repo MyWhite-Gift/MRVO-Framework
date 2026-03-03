@@ -1,0 +1,21 @@
+# Calculate domain-weighted performance scores
+PREFIX : <http://example.org/mrvo#>
+
+SELECT ?employee ?name ?review ?nationalFirstRaw ?innovationRaw ?agilityRaw
+       (?nationalFirstRaw * 0.49 AS ?nationalFirstWeighted)
+       (?innovationRaw * 0.30 AS ?innovationWeighted)
+       (?agilityRaw * 0.21 AS ?agilityWeighted)
+WHERE {
+  ?employee a :Employee .
+  ?employee :firstName ?firstName ;
+            :lastName ?lastName .
+  BIND(CONCAT(?firstName, " ", ?lastName) AS ?name)
+  
+  ?employee :worksInDomain :ArtillerySystems .
+  
+  ?review :evaluatesEmployee ?employee .
+  ?review :assessesValue :NationalFirst, ?nationalFirstRaw .
+  ?review :assessesValue :Innovation, ?innovationRaw .
+  ?review :assessesValue :Agility, ?agilityRaw .
+}
+ORDER BY DESC(?nationalFirstWeighted)

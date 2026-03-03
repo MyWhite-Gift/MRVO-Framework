@@ -1,0 +1,42 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix : <http://example.org/mrvo#> .
+
+# MRL Domain Constraint (from Axiom Set V)
+:MRL_DomainConstraint a sh:NodeShape ;
+    sh:targetClass :PerformanceReview ;
+    sh:property [
+        sh:path ( :evaluatesEmployee :worksInDomain ) ;
+        sh:hasValue :ArtillerySystems ;
+        sh:message "Performance review must be for employees in Artillery Systems domain" ;
+        sh:severity sh:Violation
+    ] .
+
+# Domain Weighting Constraint
+:DomainWeightingConstraint a sh:NodeShape ;
+    sh:targetClass :DomainWeighting ;
+    sh:property [
+        sh:path :weightValue ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 1.0 ;
+        sh:message "Weight values must be between 0 and 1"
+    ] .
+
+# Employee Domain Constraint
+:EmployeeDomainConstraint a sh:NodeShape ;
+    sh:targetClass :Employee ;
+    sh:property [
+        sh:path :worksInDomain ;
+        sh:minCount 1 ;
+        sh:message "Employee must work in at least one domain"
+    ] .
+
+# Value Score Range Constraint
+:ValueScoreConstraint a sh:NodeShape ;
+    sh:targetClass :PerformanceReview ;
+    sh:property [
+        sh:path (:assessesValue / rdf:rest) ;
+        sh:datatype xsd:float ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 1.0 ;
+        sh:message "Value scores must be between 0 and 1"
+    ] .
