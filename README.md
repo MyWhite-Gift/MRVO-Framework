@@ -16,7 +16,7 @@ python -m mrvo.cli.commands load data/sample/mrl-nextgen-full.ttl
 ## Citation
 
 ```bibtex
-@inproceedings{klomjit2024comprehensive,
+@inproceedings{klomjit2026comprehensive,
   title={A Comprehensive Framework for Developing a Formal Ontology for Organizational Values},
   author={Klomjit, Shichanok and Suansook, Yoothana and Punpayak, Chatchapong and Sriamai, Kittisak and Sukmuang, Suchanan},
   booktitle={JCSSE},
